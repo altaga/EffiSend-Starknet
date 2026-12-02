@@ -187,7 +187,7 @@ Every phase: its own branch and review, testnet first, zero lint errors and warn
 - The public RPC endpoints' spec versions are not verified; a pinned spec version must match the endpoint.
 - The signing function and the chat agent live outside the app and were not reviewed.
 - The app layer has no automated tests and no rate limiting that this review found. Both matter before an SDK exposes it to merchants.
-- Starknet Pay is not named in the code. This document uses the name for the Starknet branch of the "<Network> Pay" request flow. Confirm that the name matches the product.
+- Starknet Pay is not named in the code. This document uses the name for the Starknet branch of the "<Network> Pay" request flow; the owner confirmed it as the product name on 2026-12-01.
 
 ## 8. Sources
 
