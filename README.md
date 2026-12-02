@@ -38,7 +38,7 @@ EffiSend is built entirely from scratch to leverage the most advanced web3 infra
 ## Status
 
 - Stack in the app: Expo `~54.0.25`, React Native `0.81.5`, `starknet` `^7.6.4`, `ethers` `^6.15.0`.
-- The project moved from a mobile app to a web page centred on **Starknet Pay**: the Starknet branch of Effisend's "<Network> Pay" payment requests, where a payer sends a Starknet transfer and the server confirms it on chain. Web only since 2026-11-12; Android and iOS are no longer targets. The plan is in [docs/EFFISEND_STARKNET_PROPOSAL.md](docs/EFFISEND_STARKNET_PROPOSAL.md).
+- The project moved from a mobile app to a web page centred on **Starknet Pay**: the Starknet branch of Effisend's "<Network> Pay" payment requests, where a payer sends a Starknet transfer and the server confirms it on chain. **Starknet Pay is live** in Effisend's production web app. Web only since 2026-11-12; Android and iOS are no longer targets. The plan is in [docs/EFFISEND_STARKNET_PROPOSAL.md](docs/EFFISEND_STARKNET_PROPOSAL.md).
 - Also decided on 2026-11-12: the `starknet` update. Proposed targets: `starknet` 10.8.0 and Expo 57.0.19 (the versions Effisend declares). The Starknet updates since March 2026 are in [docs/STARKNET_UPDATES.md](docs/STARKNET_UPDATES.md), and the proposal for Effisend is in [docs/EFFISEND_STARKNET_PROPOSAL.md](docs/EFFISEND_STARKNET_PROPOSAL.md). None of it is applied yet.
 - Scope: this repository tracks Starknet updates and interest. Effisend is the main product and is not changed by this work.
 - Several examples below use private keys, two of them read from a database, and one saves face images as `{nonce}.jpg`. They document the original flow and are not the target architecture.

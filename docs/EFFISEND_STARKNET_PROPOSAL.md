@@ -1,7 +1,7 @@
 # Effisend on Starknet: integration proposal
 
 - **Date:** 2026-11-12
-- **Status:** Proposal. Nothing is implemented, installed, or deployed.
+- **Status:** Starknet Pay itself is live in production (section 2). The six extensions below are a proposal: none of them is implemented, installed, or deployed.
 - **Axis:** Starknet Pay, the Starknet branch of Effisend's "<Network> Pay" payment requests.
 - **Companion:** the Starknet changes behind this proposal are in [STARKNET_UPDATES.md](STARKNET_UPDATES.md).
 - **Visibility:** public. No secret values, personal data, test-user identifiers, or internal hostnames.
