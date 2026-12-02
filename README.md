@@ -29,11 +29,20 @@ EffiSend is built entirely from scratch to leverage the most advanced web3 infra
   - [**Starknet**](https://starknet.io/)
     Serves as the main blockchain powering EffiSend transactions and rewards distribution. This ZK-Rollup offers massive scalability and low fees, making it ideal for scalable token transfers and automated operations tied to STRK.
 
-  - [**Langchain (AI Agent)**](https://lanchain.com/)
-    This framework enables us to create our agent system and its interaction with the user through DeSmond. It allows EffiSend to facilitate Straknet native transfers, perform an off-ramp to our MetaMask card.
+  - [**Langchain (AI Agent)**](https://www.langchain.com/)
+    This framework enables us to create our agent system and its interaction with the user through DeSmond. It allows EffiSend to facilitate Starknet native transfers, perform an off-ramp to our MetaMask card.
 
   - [**DeepFace**](https://viso.ai/computer-vision/deepface/)
     DeepFace is used to enhance facial recognition capabilities with real-time verification and anti-spoofing features. By cross-validating identity against secure embeddings, it boosts biometric reliability, ensuring that wallet access and reward claiming remain both frictionless and secure.
+
+## Status
+
+- Stack in the app: Expo `~54.0.25`, React Native `0.81.5`, `starknet` `^7.6.4`, `ethers` `^6.15.0`.
+- The project moved from a mobile app to a web page: web only since 2026-11-12. Android and iOS are no longer targets.
+- Also decided on 2026-11-12: the `starknet` update. Proposed targets: `starknet` 10.8.0 and Expo 57.0.19 (the versions Effisend declares). The Starknet updates since March 2026 are in [docs/STARKNET_UPDATES.md](docs/STARKNET_UPDATES.md), and the proposal for Effisend is in [docs/EFFISEND_STARKNET_PROPOSAL.md](docs/EFFISEND_STARKNET_PROPOSAL.md). None of it is applied yet.
+- Scope: this repository tracks Starknet updates and interest. Effisend is the main product and is not changed by this work.
+- Several examples below use private keys, two of them read from a database, and one saves face images as `{nonce}.jpg`. They document the original flow and are not the target architecture.
+- No automated tests are included yet.
 
 ## 💲STRK:
 
@@ -73,6 +82,8 @@ For the use case of payments, STRK offers a convenient way to make blockchain-ba
         }
     });
     ```
+
+> **Legacy example.** The code above signs with a private key read from the database and calls the positional `Account(provider, address, privateKey)` constructor. It shows the original flow and is not the target architecture.
 
 Making a payment with a token on Starknet is straightforward. This interface enables us to facilitate all the payments requested by the user. In the case of EffiSend, these payments are executed after a successful facial recognition or by scanning a QR code (like Alipay). The details of these processes will be outlined later.
 
@@ -222,8 +233,6 @@ DeSmond utilizes several specialized tools to handle different user requests. Th
 
 **Available Tools:**
 
-Okay, here is the provided text described using the identified Markdown formatting elements:
-
   - **`transfer_tokens`**: Facilitates token transfers on Starknet Mainnet.
 
     ```javascript
@@ -308,7 +317,7 @@ Okay, here is the provided text described using the identified Markdown formatti
       async ({ query }) => {
         console.log("Web Search Tool invoked with query:", query);
         try {
-          const res = await webSearchTool.invoke("what is the current weather in sf?"); // Assuming webSearchTool has an invoke method
+          const res = await webSearchTool.invoke(query);
           console.log("Web Search Tool results:", res);
           return JSON.stringify({ status: "success", query, results: res });
         } catch (error) {
@@ -373,7 +382,7 @@ Okay, here is the provided text described using the identified Markdown formatti
 
 ### Special Method: MetaMask Card Top-Up
 
-To fund a MetaMask card, EffiSend uses a multi-step process that bridges assets from Starknet to the Linea network. This is activated when a user requests to send STRK to their MetaMask card. The process leverages Layerswap for cross-chain bridging and Li.Fi for swapping assets on the destination chain.
+To fund a MetaMask card, EffiSend uses a multi-step process that bridges assets from Starknet to the Linea network. This is activated when a user requests to send ETH to their MetaMask card. The process leverages Layerswap for cross-chain bridging and Li.Fi for swapping assets on the destination chain.
 
 <img src="./Images/final.drawio.png">
 
@@ -413,7 +422,7 @@ To fund a MetaMask card, EffiSend uses a multi-step process that bridges assets 
     );
     ```
 
-  - Code to convert STRK on Starknet to USDC on Linea.
+  - Code to convert ETH on Starknet to USDC on Linea. Legacy: it reads a Starknet private key from the database.
 
     ```javascript
     const { address: starknetPublicKey, privateKey: starknetPrivateKey } = query.docs[0].data();

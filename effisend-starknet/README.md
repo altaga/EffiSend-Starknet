@@ -4,7 +4,7 @@ Expo and React Native client for Effisend. It covers wallet creation with face v
 
 This folder holds only the app. The backend services it calls (face verification, wallets, payments, rewards and the agent) are not in this repository and are not documented here.
 
-Decisions and planned changes are in [docs/UPGRADE_PROPOSAL.md](../docs/UPGRADE_PROPOSAL.md). The app still runs the current stack described below; none of the planned changes is applied yet.
+The proposal for Effisend is in [docs/EFFISEND_STARKNET_PROPOSAL.md](../docs/EFFISEND_STARKNET_PROPOSAL.md). The app still runs the stack described below.
 
 ## Stack
 
@@ -48,7 +48,7 @@ Create a `.env` file in this folder. It is git-ignored. Set the variables below 
 
 Every `EXPO_PUBLIC_*` value is compiled into the app bundle, so anyone who downloads the app can read it.
 
-The Starknet RPC URL is not an environment variable. It is defined in `src/core/constants.js` (`blockchains`). The planned change is described in the proposal.
+The Starknet RPC URL is not an environment variable. It is defined in `src/core/constants.js` (`blockchains`).
 
 ## Scripts
 
@@ -72,4 +72,3 @@ The Starknet RPC URL is not an environment variable. It is defined in `src/core/
 - `reset-project` runs `scripts/reset-project.js`, which is not in the repository.
 - `build`, `clean` and `deploy` call `gradlew` without `./`, which POSIX shells cannot resolve. Use `./gradlew`.
 - There are no automated tests: no test files and no `test` script.
-- Client-side keys, the local storage fallback and the retry policy are tracked in the proposal.
