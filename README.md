@@ -44,6 +44,75 @@ EffiSend is built entirely from scratch to leverage the most advanced web3 infra
 - Several examples below use private keys, two of them read from a database, and one saves face images as `{nonce}.jpg`. They document the original flow and are not the target architecture.
 - No automated tests are included yet.
 
+## Updates
+
+### December 2026
+
+- **Starknet Pay is live** in Effisend's production web app: a payer sends a Starknet transfer and the server confirms it by reading token `Transfer` events with a quorum across RPC operators.
+- **The project is a web page now** (web only since 2026-11-12). Android and iOS are no longer targets.
+- The six extensions in the proposal below are **not implemented yet**.
+
+### Starknet updates since March 2026
+
+Baseline: 2026-03-11, the last code commits in this repository; the app here locks starknet.js 7.6.4. Checked on 2026-11-12. Full detail: [docs/STARKNET_UPDATES.md](docs/STARKNET_UPDATES.md).
+
+**starknet.js releases** (npm registry). 49 releases were published after the baseline.
+
+| Version | Published | Note |
+|---|---|---|
+| 9.4.2 | 2026-03-06 | `latest` at the baseline |
+| 10.0.0 | 2026-04-19 | First major after the baseline |
+| 10.8.0 | 2026-09-10 | Last 10.x release. Effisend runs it |
+| 11.0.0 | 2026-09-14 | Second major |
+| 11.5.1 | 2026-11-04 | No dist-tag |
+| 11.6.2 | 2026-11-11 | `next` |
+
+**What starknet.js 10.8.0 offers, and whether Effisend uses it** (read in the 10.8.0 typings):
+
+| Area | In 10.8.0 | Used by Effisend |
+|---|---|---|
+| Account construction | `Account` takes one options object (`provider`, `address`, `signer`, optional `paymaster`, `deployer`, ...) | No `Account` in the app; the examples below still use the positional form |
+| RPC spec version | `specVersion` option; 0.9.0 to 0.10.4 | Not pinned |
+| Outside execution (SNIP-9) | `OutsideExecution` types and options | No |
+| Paymaster (sponsored fees) | `PaymasterRpc`, `executePaymasterTransaction`, `paymaster` account option | No |
+| Typed data | `typedData`, `validateTypedData`, `typedDataToHash` | No |
+| Privacy (STRK20) | `strk20PrepareInvoke`, `strk20InvokeTransaction`, shadow-account commitments, collect policy | No |
+| Proofs in transactions | `proofFacts` and `proof` on V3 transactions (RPC 0.10.1+) | No |
+| Events | `getEvents` | **Yes**: Starknet Pay confirmation |
+
+**Protocol and ecosystem** (from a Starknet report; *not verified* against primary sources yet):
+
+- STRK20 privacy: private transfers with notes and viewing keys, with audit paths for AML and Travel Rule.
+- Shadow accounts: one deterministic address per dApp and nonce, with no provable on-chain link to the funding wallet (one address per order).
+- Collect policy `all`, `diff` and `exact`: a merchant collects exactly the requested amount.
+- SNIP-36 (Starknet v0.14.2): optional `proof` and `proof_facts` on INVOKE v3.
+- SNIP-37 and Volition: a new fee model with Rollup or Validium data availability (fee reduction figure not checked).
+- Stwo prover, Cairo 2.x and Starknet Foundry, agents (ZKML, AgentSTARK), Bitcoin (strkBTC, BitVM), staking, post-quantum (Falcon-512).
+
+**Tooling** (npm registry):
+
+| Package | This repo's app | Effisend (production) |
+|---|---|---|
+| expo | `~54.0.25` | 57.0.19 |
+| react-native | `0.81.5` | 0.86.3 |
+| react | `19.1.0` | 19.2.3 |
+| ethers | `^6.15.0` | `^6.16.0` |
+
+**Already adopted by Effisend:** starknet.js 10.8.0; one RPC provider per endpoint with a 5 s timeout and endpoint-by-endpoint fallback (a failed read is never shown as zero); Starknet Pay confirmation through `getEvents` with a quorum across RPC operators.
+
+**Not verified yet:** the breaking changes of starknet.js 10.0.0 and 11.0.0, the protocol items above, the RPC spec version each public endpoint serves, and Wallet API 0.10.4.
+
+### Proposal: next steps for Starknet Pay (not implemented)
+
+Each step ships on its own and is tested on testnet before mainnet. Full detail: [docs/EFFISEND_STARKNET_PROPOSAL.md](docs/EFFISEND_STARKNET_PROPOSAL.md).
+
+1. Attribute every payment to one order, not to an amount.
+2. Settle through a Cairo checkout contract that emits an order event.
+3. Let a payer without gas token pay (sponsored fees).
+4. Offer private payments for customers and merchants.
+5. Add spending limits at the account level, and safe agent tools.
+6. Package it as a merchant SDK: simple private payments, simple onboarding, and multichain payment rules that settle on Starknet.
+
 ## 💲STRK:
 
 A key component of our application is the utilization of STRK as the primary token, largely due to its seamless integration with the Starknet. Furthermore, we employ STRK as the primary token for payments and as rewards for users on the Starknet network.
