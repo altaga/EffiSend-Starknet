@@ -8,8 +8,8 @@ EffiSend is a cutting-edge identity and payments platform built on Starknet. It 
 
 ## Highlights
 
+- **The platform is web only since 2026-11-12.** The project moved from a mobile app to a web page centred on Starknet Pay. Android and iOS are no longer targets. Live build: [effisend-tdc.expo.app/pos](https://effisend-tdc.expo.app/pos) — see [Web platform](#-web-platform) for real screenshots.
 - **Starknet Pay is live** in Effisend's production web app: a payer sends a Starknet transfer and the server confirms it on chain (token `Transfer` events, quorum across RPC operators).
-- **Web only since 2026-11-12.** The project moved from a mobile app to a web page centred on Starknet Pay. Android and iOS are no longer targets.
 - **Selected for the first cohort of the enXross accelerator** (Tokyo Dome).
 - **Real-world pilot at Tokyo Dome City:** Effisend ran the stablecoin checkout of the Pudgy Penguins Pop-Up.
 
@@ -30,16 +30,64 @@ No pilot payment used Starknet: the pilot ran before Starknet Pay was the focus 
 
 <img src="./Images/pudgy-popup-tokyo-dome.jpg" style="width: 700px;" alt="Pudgy Penguins Pop-Up at Tokyo Dome City: the shop banner, the Effisend payment stand and a customer paying" />
 
-**Press (Japan):**
+### Coverage
 
-- [PR TIMES, Tokyo Dome Company (2026-10-30): enXross DAOにて開催！アクセラレータープログラム第1期採択チーム「Effisend」の顔認証ウォレットを用いたステーブルコイン決済を、「Pudgy Penguins」ポップアップストアで実証](https://prtimes.jp/main/html/rd/p/000000515.000077656.html)
-- [enXross on note (2026-11-01): Verification report on the payment solution of accelerator-selected company "Effisend" | Pudgy Penguins POP UP SHOP](https://note.com/enxross/n/n25854d77662c?hl=en)
+Every public piece we found, ordered by relevance to Effisend.
+
+**1. Effisend × Pudgy Penguins (the collaboration):**
+
+- [PR TIMES, Tokyo Dome Company (2026-10-30): enXross DAOにて開催！アクセラレータープログラム第1期採択チーム「Effisend」の顔認証ウォレットを用いたステーブルコイン決済を、「Pudgy Penguins」ポップアップストアで実証](https://prtimes.jp/main/html/rd/p/000000515.000077656.html) — the main release: the four-party pilot (Pudgy Penguins, Fracton Ventures, Tokyo Dome / enXross DAO and Effisend) and the stablecoin / face-ID checkout.
+- [PR TIMES, Fracton Ventures (2026-09-29): Pudgy Penguins Pop-Up Shop、東京ドームシティのenXross DAOでスタート](https://www.sankei.com/pressrelease/prtimes/7GVTZY6K2ZK7PDS7KKRT2IKNX4/) — the opening, with the "Pudgy Penguins Happy Hour in Tokyo" meetup and Effisend named as co-host.
+- [enXross on note (2026-11-01): Verification report on the payment solution of accelerator-selected company "Effisend" | Pudgy Penguins POP UP SHOP](https://note.com/enxross/n/n25854d77662c?hl=en) — the enXross verification report.
+- [enXross on note: Pudgy Penguins POP UP SHOP, follow-up report](https://note.com/enxross/n/ne61a1247a9b8) — follow-up.
+
+> The two note.com links were confirmed by URL and metadata only: at the time of writing note.com was returning a site-wide error page.
+
+**2. Effisend only:**
+
+- [GitHub, this repository (altaga/EffiSend-Starknet)](https://github.com/altaga/EffiSend-Starknet) — the Starknet Pay web app, the pilot results and the Starknet proposal.
+- [GitHub, altaga/EffiSend-Solana](https://github.com/altaga/EffiSend-Solana) — the same pilot from the Solana side (225 browser opens, 26 wallets created on the spot).
+
+**3. Mentioned by others:**
+
+- [Pudgy Penguins on X: "The Huddle Goes Global — September Recap"](https://x.com/pudgypenguins/status/2105320855672656203) — the pop-up at Tokyo Dome City / enXross appears in Pudgy Penguins' global recap.
+- [Fracton Ventures on X (@wecandaoit_jp)](https://x.com/wecandaoit_jp/status/2079739627146256504) — the enXross DAO accelerator and the pop-up.
+- PR TIMES syndications of the main release: [Sankei](https://www.sankei.com/pressrelease/prtimes/IOIZNYWZBVPSNIYT3EJDXMTT3Q/), [Iza](https://www.iza.ne.jp/pressrelease/prtimes/IOIZNYWZBVPSNIYT3EJDXMTT3Q/), [Excite](https://www.excite.co.jp/news/article/Prtimes_2026-10-31-77656-515/), [Zaikei](https://www.zaikei.co.jp/releases/3691615/).
+
+## 🌐 Web platform
+
+**The platform is now a web app.** Effisend moved from a mobile app to a browser-based product on **2026-11-12**; Android and iOS are no longer targets. The live build is the Tokyo Dome City web app at [effisend-tdc.expo.app/pos](https://effisend-tdc.expo.app/pos). The captures below are real screens of that production build.
+
+| Wallet (multi-chain, incl. STRK) | Charge — Pay with FaceID |
+|---|---|
+| <img src="./Images/web-wallet.png" width="260" alt="Effisend web wallet showing a multi-chain balance, including Starknet Token (STRK)" /> | <img src="./Images/web-charge-faceid.png" width="260" alt="Effisend web charge screen: an amount pad and a Pay with FaceID button" /> |
+
+| Face-ID onboarding | Receive (incl. Starknet) |
+|---|---|
+| <img src="./Images/web-faceid-onboarding.png" width="260" alt="Effisend web Face Verification onboarding screen" /> | <img src="./Images/web-receive.png" width="260" alt="Effisend web receive screen listing per-chain deposit addresses, Starknet included" /> |
+
+| Agent (DeSmond) | Passes |
+|---|---|
+| <img src="./Images/web-agent-desmond.png" width="260" alt="Effisend web AI agent DeSmond" /> | <img src="./Images/web-passes.png" width="260" alt="Effisend web passes screen listing the networks held" /> |
+
+### Starknet Pay elements in the web app
+
+The payment flow this repo tracks is the one in the web build. In the production bundle the flow runs **Pay with FaceID → Select Payment Token → Authorize / Verify & Pay → Processing Payment… → Payment Completed** (or **Payment Failed**), served by `/api/executePayment` and `/api/fetchPayment`, an Starknet mainnet RPC (`https://api.zan.top/public/starknet-mainnet/rpc/`) and the AVNU paymaster (`https://starknet.paymaster.avnu.fi`). The server confirms each payment on chain from token `Transfer` events, with a quorum across RPC operators; a failed read is never shown as zero.
+
+What the captures show today:
+
+- **Wallet:** a single balance across networks, including **Starknet Token (STRK)** next to stablecoins (USDC, USDG, JPY Coin), ETH, SOL and HBAR — the STRK row is the token Starknet Pay settles with.
+- **Charge:** enter a USD amount and **Pay with FaceID** — the Face-ID payment Starknet Pay runs on.
+- **Face-ID onboarding:** create or verify the wallet by scanning a face; biometrics are encrypted and never shared.
+- **Receive:** per-chain deposit addresses with **Starknet** included, alongside Base, Arbitrum One, Monad, Hedera, Solana, Ethereum, Polygon, Avalanche, Arc and Robinhood.
 
 ## ⚡Fast Links:
 
+LIVE WEB APP (Tokyo Dome City): [POS](https://effisend-tdc.expo.app/pos)
+
 APP CODE: [CODE](./effisend-starknet/)
 
-WEB DAPP: [LINK](https://effisend-starknet.expo.app)
+WEB DAPP (Starknet Pay): [LINK](https://effisend-starknet.expo.app)
 
 VIDEODEMO: [LINK](pending...)
 

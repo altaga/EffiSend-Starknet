@@ -1,51 +1,75 @@
 const { withGradleProperties, withAppBuildGradle } = require('expo/config-plugins');
 
 module.exports = function withAndroidBuildFixes(config) {
-  
-  // FIX 1: Increase JVM Heap & Metaspace (Fixes "Out of Memory" crashes)
+
+  // FIX 1: Increase JVM Heap
   config = withGradleProperties(config, (config) => {
-    const jvmArgsKey = 'org.gradle.jvmargs';
-    // Allocation: 4GB Heap, 1GB Metaspace
-    const newValue = '-Xmx4096m -XX:MaxMetaspaceSize=1024m';
-    
-    const index = config.modResults.findIndex(x => x.key === jvmArgsKey);
-    if (index !== -1) {
-      config.modResults[index].value = newValue;
+    const key = 'org.gradle.jvmargs';
+    const value = '-Xmx4096m -XX:MaxMetaspaceSize=1024m';
+
+    const existing = config.modResults.find(p => p.key === key);
+
+    if (existing) {
+      existing.value = value;
     } else {
-      config.modResults.push({ type: 'property', key: jvmArgsKey, value: newValue });
+      config.modResults.push({
+        type: 'property',
+        key,
+        value
+      });
     }
+
     return config;
   });
 
-  // FIX 2 & 3: Disable Linting & Enable Deobfuscation (R8/Mapping)
   config = withAppBuildGradle(config, (config) => {
     let contents = config.modResults.contents;
 
-    // A. Disable Linting (Prevents crashes on libraries like react-native-fs)
+    // FIX 2: Disable Lint
     if (!contents.includes('lint {')) {
-      const lintBlock = `
+      contents = contents.replace(
+        /android\s*\{/,
+        `android {
     lint {
         checkReleaseBuilds false
         abortOnError false
-    }
-`;
-      contents = contents.replace(/android\s*\{/, `android {${lintBlock}`);
+    }`
+      );
     }
 
-    // B. Enable R8/Minification (Generates the mapping file for Play Store)
-    // This ensures 'minifyEnabled true' is set in the release build type
+    // FIX 3: Force CMake 3.18.1
+    if (!contents.includes('version "4.1.2"')) {
+      if (contents.includes('externalNativeBuild')) {
+        contents = contents.replace(
+          /externalNativeBuild\s*\{\s*cmake\s*\{/,
+          `externalNativeBuild {
+        cmake {
+            version "4.1.2"`
+        );
+      } else {
+        contents = contents.replace(
+          /android\s*\{/,
+          `android {
+    externalNativeBuild {
+        cmake {
+            version "4.1.2"
+        }
+    }`
+        );
+      }
+    }
+
+    // FIX 4: Enable R8
     if (!contents.includes('minifyEnabled true')) {
-        const releaseBlock = `
+      contents = contents.replace(
+        /buildTypes\s*\{/,
+        `buildTypes {
         release {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-`;
-        // We look for the existing buildTypes { release { ... } } or inject it
-        if (contents.includes('buildTypes {')) {
-            contents = contents.replace(/buildTypes\s*\{/, `buildTypes {${releaseBlock}`);
-        }
+        }`
+      );
     }
 
     config.modResults.contents = contents;
