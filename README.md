@@ -6,6 +6,35 @@
 
 EffiSend is a cutting-edge identity and payments platform built on Starknet. It combines AI-powered Face-ID biometrics with an AI-driven agent for secure, seamless identity and finance management. By tokenizing verified interactions and ecosystem participation, EffiSend bridges trust, finance, and incentives—unlocking a new era of user engagement and rewards.
 
+## Highlights
+
+- **Starknet Pay is live** in Effisend's production web app: a payer sends a Starknet transfer and the server confirms it on chain (token `Transfer` events, quorum across RPC operators).
+- **Web only since 2026-11-12.** The project moved from a mobile app to a web page centred on Starknet Pay. Android and iOS are no longer targets.
+- **Selected for the first cohort of the enXross accelerator** (Tokyo Dome).
+- **Real-world pilot at Tokyo Dome City:** Effisend ran the stablecoin checkout of the Pudgy Penguins Pop-Up.
+
+### Pilot: Pudgy Penguins Pop-Up at Tokyo Dome City
+
+<img src="./Images/effisend-pudgy-logo.png" width="140" align="right" alt="Effisend × Pudgy Penguins" />
+
+From **September 24 to October 2, 2026**, Effisend was the payment app of the **Pudgy Penguins Pop-Up** at enXross DAO, Tokyo Dome City, run with Fracton Ventures and enXross. Real visitors bought real merchandise with stablecoins and Effisend's face-ID wallet.
+
+| Result (reconciled on chain) | Value |
+|---|---|
+| Paid orders | **20** |
+| Amount paid | **$635.67** (USDC and USDT) |
+| Distinct paying wallets | **14** |
+| By network | Solana 11 ($420.91), Ethereum 6 ($149.90), Base 3 ($64.86) |
+
+No pilot payment used Starknet: the pilot ran before Starknet Pay was the focus of this project.
+
+<img src="./Images/pudgy-popup-tokyo-dome.jpg" style="width: 700px;" alt="Pudgy Penguins Pop-Up at Tokyo Dome City: the shop banner, the Effisend payment stand and a customer paying" />
+
+**Press (Japan):**
+
+- [PR TIMES, Tokyo Dome Company (2026-10-30): enXross DAOにて開催！アクセラレータープログラム第1期採択チーム「Effisend」の顔認証ウォレットを用いたステーブルコイン決済を、「Pudgy Penguins」ポップアップストアで実証](https://prtimes.jp/main/html/rd/p/000000515.000077656.html)
+- [enXross on note (2026-11-01): Verification report on the payment solution of accelerator-selected company "Effisend" | Pudgy Penguins POP UP SHOP](https://note.com/enxross/n/n25854d77662c?hl=en)
+
 ## ⚡Fast Links:
 
 APP CODE: [CODE](./effisend-starknet/)
@@ -45,12 +74,6 @@ EffiSend is built entirely from scratch to leverage the most advanced web3 infra
 - No automated tests are included yet.
 
 ## Updates
-
-### December 2026
-
-- **Starknet Pay is live** in Effisend's production web app: a payer sends a Starknet transfer and the server confirms it by reading token `Transfer` events with a quorum across RPC operators.
-- **The project is a web page now** (web only since 2026-11-12). Android and iOS are no longer targets.
-- The six extensions in the proposal below are **not implemented yet**.
 
 ### Starknet updates since March 2026
 
@@ -121,7 +144,6 @@ A key component of our application is the utilization of STRK as the primary tok
 
 For the use case of payments, STRK offers a convenient way to make blockchain-based payments in Mexican pesos, as it is the primary token on Starknet and performing operations is relatively straightforward.
 
-<img src="./Images/pay4.png" width="32%"> <img src="./Images/pay5.png" width="32%"> <img src="./Images/pay6.png" width="32%">
 
   - Crypto Payment Main Code.
 
@@ -218,7 +240,6 @@ As seen in the provided code snippets, Starknet plays a direct and critical role
 
 EffiSend enables seamless payments via facial recognition by linking a user’s unique biometric profile to their wallets.
 
-<img src="./Images/pay1.png" width="32%"> <img src="./Images/pay2.png" width="32%"> <img src="./Images/pay3.png" width="32%">
 
   - The primary function is to create a new user or locate an existing one. This process is dedicated solely to validation, ensuring that the system remains secure and isolated from other services.
 
