@@ -19,8 +19,6 @@ payment experiences with private stablecoin transactions,
 merchant settlement, and programmable venue commerce.
 
 **Built for merchants. Powered by Starknet.**
-
-[Product Demo] · [Architecture] · [Deployment Evidence]
   
 
 ## Highlights
