@@ -19,6 +19,8 @@ payment experiences with private stablecoin transactions,
 merchant settlement, and programmable venue commerce.
 
 **Built for merchants. Powered by Starknet.**
+
+<p align="center"><a href="https://effisend-starknet.expo.app">Live App</a> · <a href="#architecture">Architecture</a> · <a href="#deployment-evidence">Deployment Evidence</a></p>
   
 
 ## Highlights
@@ -28,7 +30,7 @@ merchant settlement, and programmable venue commerce.
 - **Selected for the first cohort of the enXross accelerator** (Tokyo Dome).
 - **Real-world pilot at Tokyo Dome City:** Effisend ran the stablecoin checkout of the Pudgy Penguins Pop-Up.
 
-### Pilot: Pudgy Penguins Pop-Up at Tokyo Dome City
+## Field-tested at Tokyo Dome City
 
 <img src="./Images/effisend-pudgy-logo.png" width="140" align="right" alt="Effisend × Pudgy Penguins" />
 
@@ -43,9 +45,92 @@ From **September 24 to October 2, 2026**, Effisend was the payment app of the **
 
 No pilot payment used Starknet: the pilot ran before Starknet Pay was the focus of this project.
 
-<img src="./Images/pudgy-popup-tokyo-dome.jpg" style="width: 700px;" alt="Pudgy Penguins Pop-Up at Tokyo Dome City: the shop banner, the Effisend payment stand and a customer paying" />
+| The pop-up | The checkout |
+|---|---|
+| <img src="./Images/pudgy-popup-tokyo-dome.jpg" width="480" alt="Pudgy Penguins Pop-Up at Tokyo Dome City: the shop banner, the Effisend payment stand and a customer paying" /> | <img src="./Images/web-charge-faceid.png" width="220" alt="Effisend checkout: an amount pad and a Pay with FaceID button" /> |
 
-### Coverage
+The customer journey: the merchant enters the amount, the customer pays with Face-ID, the payment is confirmed on chain. Press, the verification report and the same pilot from the Solana side are in [Deployment Evidence](#deployment-evidence).
+
+Effisend counts 1,000+ users across its existing products. That figure is not Starknet usage.
+
+## Feature status
+
+**Live**: in production. **Tested**: works, not in production. **In development**: being built. **Planned**: design only.
+
+| Component | Status | What backs it |
+|---|---|---|
+| Existing Starknet wallet (face-ID, custodial) | Live | [App code](./effisend-starknet/); Starknet is a Receive network and STRK shows in the wallet. No automated tests yet |
+| Merchant checkout | Live | [effisend-tdc.expo.app/pos](https://effisend-tdc.expo.app/pos), used at Tokyo Dome City |
+| Starknet settlement (Starknet Pay) | Live | Server confirms the token `Transfer` event on chain with a quorum across RPC operators. Mainnet transaction hashes are not published yet |
+| Sponsored fees (payer without STRK) | In development | The production bundle references the AVNU paymaster; not verified end to end |
+| Order attribution and Cairo checkout contract | Planned | [Proposal](docs/EFFISEND_STARKNET_PROPOSAL.md), steps 1 and 2 |
+| STRK20 private payments | Planned | starknet.js 10.8.0 has the functions; Effisend does not use them yet |
+| Apple Pay / Google Pay | Planned | Not in the code; no provider selected |
+| Venue deployment | Tokyo: Live · Starknet: Planned | The Tokyo pilot paid on Solana, Ethereum and Base. No pilot payment used Starknet |
+
+## Existing Starknet implementation
+
+- **Code:** [effisend-starknet/](./effisend-starknet/) (Expo, React Native web, `starknet` `^7.6.4`). Starknet calls live in `src/core/` and `src/contracts/erc20.js`; the backend functions are shown in [STRK](#strk) and [Starknet](#-starknet).
+- **Run it locally:**
+
+  ```bash
+  cd effisend-starknet
+  npm install          # runs patch-package
+  npx expo start --web
+  ```
+
+  The app calls its backend through these variables: `EXPO_PUBLIC_CREATE_OR_FETCH_WALLET_API`, `EXPO_PUBLIC_FACEID_API`, `EXPO_PUBLIC_EXECUTE_PAYMENT_API`, `EXPO_PUBLIC_CREATE_PAYMENT_URL_API`, `EXPO_PUBLIC_FETCH_PAYMENT_URL_API`, `EXPO_PUBLIC_CLAIM_REWARDS_API`, `EXPO_PUBLIC_AGENT_URL_API`, `EXPO_PUBLIC_AI_URL_API_KEY`.
+- **Live:** [effisend-starknet.expo.app](https://effisend-starknet.expo.app) (Starknet Pay) and [effisend-tdc.expo.app/pos](https://effisend-tdc.expo.app/pos) (merchant POS).
+- **Contracts used:** STRK `0x04718f5a0Fc34cC1AF16A1cdee98fFB20C31f5cD61D6Ab07201858f4287c938D` and ETH `0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7` (mainnet tokens); OpenZeppelin account class for user wallets. Effisend has not deployed a contract of its own.
+- **Transaction evidence:** not published yet.
+- **Tests:** no automated tests yet.
+
+## Architecture
+
+**Target architecture**, not a claim that every component exists today (see [Feature status](#feature-status)):
+
+```
+Customer                  existing wallet or card-funded entry
+   |
+Effisend Cashier          invoices, payment authorization, receipts
+   |
+Starknet                  stablecoin transactions + optional STRK20 privacy
+   |
+Merchant / venue operator settlement, reconciliation, revenue reporting
+```
+
+**How it works today:**
+
+- **SDKs:** starknet.js (`^7.6.4` in this repo's app, 10.8.0 in Effisend production) and ethers 6. Details in [Updates](#starknet-updates-since-march-2026).
+- **How the wallet signs:** wallets are custodial. Each user has an OpenZeppelin account deployed by the backend, and the backend signs after the user passes Face-ID (or scans a QR). The user pays gas in STRK today.
+- **Payment confirmation:** the server reads the token `Transfer` event with `getEvents`, with a quorum across RPC operators; a failed read is never shown as zero.
+- **Protecting merchant and user data:** biometrics are encrypted and never shared; the face service is isolated from the other services and behind an API key. The legacy examples below read keys from a database and save face images; they document the original flow, not the target architecture.
+
+## 2027 roadmap
+
+Proposed milestones, each shipped on testnet before mainnet. None is started.
+
+| Milestone | Deliverable |
+|---|---|
+| M1 | Verified Starknet merchant checkout |
+| M2 | STRK20 private payment proof of concept |
+| M3 | Integrated cashier with a supported fiat-funding partner |
+| M4 | Pilot with two merchant locations |
+| M5 | First measured Starknet commercial volume |
+
+The technical steps behind them are in [Proposal: next steps for Starknet Pay](#proposal-next-steps-for-starknet-pay-not-implemented).
+
+## Deployment Evidence
+
+### Previous Starknet grant
+
+Effisend received a $25K Starknet grant. The original app in this repository (face-ID wallet, STRK payments, STRK rewards through allowances, trust score from the account nonce, and the DeSmond agent) is documented below in [STRK](#strk), [Starknet](#-starknet), [FaceID Payment](#faceid-payment) and [AI Agent](#-ai-agent-desmond). The Cashier work builds on that wallet and on Starknet Pay.
+
+### Tokyo Dome City pilot
+
+20 paid orders, $635.67, 14 paying wallets, reconciled on chain (see [above](#field-tested-at-tokyo-dome-city)). The same pilot from the Solana side: [altaga/EffiSend-Solana](https://github.com/altaga/EffiSend-Solana).
+
+### Press and reports
 
 Every public piece we found, ordered by relevance to Effisend.
 
@@ -68,6 +153,11 @@ Every public piece we found, ordered by relevance to Effisend.
 - [Pudgy Penguins on X: "The Huddle Goes Global — September Recap"](https://x.com/pudgypenguins/status/2105320855672656203) — the pop-up at Tokyo Dome City / enXross appears in Pudgy Penguins' global recap.
 - [Fracton Ventures on X (@wecandaoit_jp)](https://x.com/wecandaoit_jp/status/2079739627146256504) — the enXross DAO accelerator and the pop-up.
 - PR TIMES syndications of the main release: [Sankei](https://www.sankei.com/pressrelease/prtimes/IOIZNYWZBVPSNIYT3EJDXMTT3Q/), [Iza](https://www.iza.ne.jp/pressrelease/prtimes/IOIZNYWZBVPSNIYT3EJDXMTT3Q/), [Excite](https://www.excite.co.jp/news/article/Prtimes_2026-10-31-77656-515/), [Zaikei](https://www.zaikei.co.jp/releases/3691615/).
+
+### Not published yet
+
+- Mainnet transaction hashes of Starknet Pay payments.
+- Deployment footage (the demo video is still pending).
 
 ## 🌐 Web platform
 
