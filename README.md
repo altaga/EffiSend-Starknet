@@ -4,7 +4,24 @@
 <img src="./Images/logo.png" width="20%">
 <p>
 
-EffiSend is a cutting-edge identity and payments platform built on Starknet. It combines AI-powered Face-ID biometrics with an AI-driven agent for secure, seamless identity and finance management. By tokenizing verified interactions and ecosystem participation, EffiSend bridges trust, finance, and incentives—unlocking a new era of user engagement and rewards.
+### The financial layer for physical commerce.
+
+Effisend brings onchain payments to real-world venues.
+
+We've deployed payment infrastructure at Tokyo Dome City,
+including a live Pudgy Penguins merchandise and gachapon
+activation with real customer purchases.
+
+Now we're extending that infrastructure to Starknet.
+
+Our next product, Effisend Cashier, aims to connect familiar
+payment experiences with private stablecoin transactions,
+merchant settlement, and programmable venue commerce.
+
+**Built for merchants. Powered by Starknet.**
+
+[Product Demo] · [Architecture] · [Deployment Evidence]
+  
 
 ## Highlights
 
